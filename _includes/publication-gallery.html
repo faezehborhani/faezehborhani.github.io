@@ -6,6 +6,7 @@
   then any unnumbered files alphabetically; clicking one opens it full size.
   Pass pub=post on list pages; defaults to page.
   Or pass dir="/images/some/folder/" (and optionally label="...") to show any image folder.
+  Pass reverse=true to show the highest-numbered image first.
 {% endcomment %}
 {% include base_path %}
 {% assign pub = include.pub | default: page %}
@@ -32,6 +33,7 @@
   {%- endfor -%}
 {%- endcapture -%}
 {% assign gallery_keys = gallery_keys | split: "::" | sort %}
+{% if include.reverse %}{% assign gallery_keys = gallery_keys | reverse %}{% endif %}
 {% capture gallery_items %}
   {% for k in gallery_keys %}
     {% assign k = k | strip %}

@@ -7,96 +7,89 @@ author_profile: true
 
 {% comment %}
   Photos appear automatically: drop numbered images (1-foo.jpg, 2-bar.jpg, ...) into
-    images/personal/events/          professional moments
-    images/personal/afto/            Afto
+    images/personal/events/          professional moments  (highest number first, shown large)
+    images/personal/afto/            Afto                  (1st photo is shown large)
     images/personal/interests/<name>/  drawing, hiking, animations, astronomy
   Empty folders simply show no gallery.
 {% endcomment %}
 
-<div class="personal">
+<div class="br">
 
-<div class="personal-intro">
-  <p class="personal-intro__text">Research is a big part of my life, but not all of it. Here is a glimpse of the moments, the little family member, and the hobbies that keep me curious and grounded.</p>
-  <nav class="personal-intro__nav" aria-label="Sections on this page">
-    <a href="#moments">Professional Moments</a>
-    <a href="#afto">Meet Afto</a>
-    <a href="#interests">Things I Love</a>
+<!-- Intro -->
+<div class="br-intro">
+  <p class="br-intro__kicker">Life beyond the lab</p>
+  <p class="br-intro__text">Research is a big part of my life, but not all of it. Here is a glimpse of the moments, the little family member, and the hobbies that keep me curious and grounded.</p>
+  <nav class="br-intro__nav" aria-label="Sections on this page">
+    <a href="#moments"><span>01</span> Professional Moments</a>
+    <a href="#afto"><span>02</span> Meet Afto</a>
+    <a href="#interests"><span>03</span> Things I Love</a>
   </nav>
 </div>
 
-<section class="personal-section" id="moments">
-  <header class="personal-section__head">
-    <p class="personal-eyebrow">Milestones</p>
-    <h2>Professional Moments</h2>
-  </header>
-  <p class="personal-lead">Snapshots from talks, poster sessions, conferences, and other milestones along my PhD journey.</p>
-  <div class="personal-moments">
-    {% include publication-gallery.html dir="/images/personal/events/" label="Professional moment" %}
+<!-- 01 Professional Moments: heading on top, full-width mosaic (newest-numbered photo first and large) -->
+<section class="br-story br-story--navy br-story--wide" id="moments">
+  <div class="br-story__text">
+    <p class="br-story__num">01</p>
+    <p class="br-story__eyebrow">Milestones</p>
+    <h2 class="br-story__title">Professional Moments</h2>
+    <p>Snapshots from talks, poster sessions, conferences, and other milestones along my PhD journey.</p>
+  </div>
+  <div class="br-story__media br-mosaic">
+    {% include publication-gallery.html dir="/images/personal/events/" label="Professional moment" reverse=true %}
   </div>
 </section>
 
-<section class="personal-section" id="afto">
-  <header class="personal-section__head">
-    <p class="personal-eyebrow">Family</p>
-    <h2>Meet Afto</h2>
-  </header>
-  <div class="afto-card">
-    <div class="afto-card__text">
-      <p>I recently became a mom to a kitten named <strong>Afto</strong>! Even in this short time, Afto has become a big part of my everyday life: keeping me company while I work, reminding me to take breaks, and making home feel warmer at the end of a long day.</p>
-    </div>
-    <div class="afto-card__photos">
-      {% include publication-gallery.html dir="/images/personal/afto/" label="Afto" %}
-    </div>
-    <div class="afto-card__facts">
-      <p class="afto-card__facts-title">Fun facts about Afto</p>
-      <ol class="afto-facts">
-        <li class="afto-fact">
-          <span class="afto-fact__label">His name</span>
-          <span class="afto-fact__text">Named after a pirate cat puppet from the <em>Carnaval</em> show (spot him in the photos!).</span>
-        </li>
-        <li class="afto-fact">
-          <span class="afto-fact__label">Extra toes</span>
-          <span class="afto-fact__text">A polydactyl cat with extra toes on every paw, which makes him a great climber!</span>
-        </li>
-        <li class="afto-fact">
-          <span class="afto-fact__label">Halloween kitty</span>
-          <span class="afto-fact__text">He came home with me on Halloween!</span>
-        </li>
-      </ol>
-    </div>
+<!-- 02 Meet Afto: text left, photo right -->
+<section class="br-story br-story--amber br-story--flip" id="afto">
+  <div class="br-story__media">
+    {% include publication-gallery.html dir="/images/personal/afto/" label="Afto" %}
+  </div>
+  <div class="br-story__text">
+    <p class="br-story__num">02</p>
+    <p class="br-story__eyebrow">Family</p>
+    <h2 class="br-story__title">Meet Afto</h2>
+    <p>I recently became a mom to a kitten named <strong>Afto</strong>! Even in this short time, Afto has become a big part of my everyday life: keeping me company while I work, reminding me to take breaks, and making home feel warmer at the end of a long day.</p>
+    <p class="br-facts__title">Fun facts about Afto</p>
+    <ol class="br-facts">
+      <li><strong>His name.</strong> Named after a pirate cat puppet from the <em>Carnaval</em> show (spot him in the photos!).</li>
+      <li><strong>Extra toes.</strong> A polydactyl cat with extra toes on every paw, which makes him a great climber!</li>
+      <li><strong>Halloween kitty.</strong> He came home with me on Halloween!</li>
+    </ol>
   </div>
 </section>
 
-<section class="personal-section" id="interests">
-  <header class="personal-section__head">
-    <p class="personal-eyebrow">Hobbies</p>
-    <h2>Things I Love</h2>
-  </header>
-  <div class="interest-grid">
+<!-- 03 Things I Love -->
+<section class="br-interests" id="interests">
+  <div class="br-interests__head">
+    <p class="br-story__num">03</p>
+    <p class="br-story__eyebrow">Hobbies</p>
+    <h2 class="br-story__title">Things I Love</h2>
+  </div>
+  <div class="br-interest-grid">
 
-    <article class="interest">
-      <span class="interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.6a1.6 1.6 0 0 0-1.2 2.7A1.9 1.9 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/></svg></span>
+    <article class="br-interest br-interest--rose">
+      <span class="br-interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.6a1.6 1.6 0 0 0-1.2 2.7A1.9 1.9 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/></svg></span>
       <h3>Drawing</h3>
       <p>Drawing is my way to slow down and see things more carefully. It also shapes how I think about creativity and sketching in my research.</p>
       {% include publication-gallery.html dir="/images/personal/interests/drawing/" label="Drawing" %}
     </article>
 
-    <article class="interest">
-      <span class="interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10z"/><path d="m7.3 10.2 1.7 1.3 1.7-1.3"/></svg></span>
+    <article class="br-interest br-interest--green">
+      <span class="br-interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10z"/><path d="m7.3 10.2 1.7 1.3 1.7-1.3"/></svg></span>
       <h3>Hiking</h3>
       <p>I love getting out on the trails, where fresh air, open views, and a good climb help me clear my head.</p>
       {% include publication-gallery.html dir="/images/personal/interests/hiking/" label="Hiking" %}
     </article>
 
-    <article class="interest">
-      <span class="interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 3v18M16.5 3v18M3 12h18M3 7.5h4.5M3 16.5h4.5M16.5 7.5H21M16.5 16.5H21"/></svg></span>
+    <article class="br-interest br-interest--violet">
+      <span class="br-interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 3v18M16.5 3v18M3 12h18M3 7.5h4.5M3 16.5h4.5M16.5 7.5H21M16.5 16.5H21"/></svg></span>
       <h3>Animations</h3>
       <p>I love animated films and series. The storytelling, art styles, and imagination behind them never fail to inspire me.</p>
       {% include publication-gallery.html dir="/images/personal/interests/animations/" label="Animations" %}
     </article>
 
-    <article class="interest">
-      <span class="interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 11.5 13-5.5 2 4.6-13 5.5z"/><path d="m16.5 6 1-2.3 3.6 1.6-1 2.3"/><path d="M11 14.2 8 21M12.2 13.7 15.5 21"/><circle cx="11.6" cy="13.9" r=".9"/></svg></span>
+    <article class="br-interest br-interest--night">
+      <span class="br-interest__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 11.5 13-5.5 2 4.6-13 5.5z"/><path d="m16.5 6 1-2.3 3.6 1.6-1 2.3"/><path d="M11 14.2 8 21M12.2 13.7 15.5 21"/><circle cx="11.6" cy="13.9" r=".9"/></svg></span>
       <h3>Astronomy</h3>
       <p>On clear nights, I set up my telescope and look at the Moon, planets, and stars. Stargazing never stops being a reminder of how much is out there to explore.</p>
       {% include publication-gallery.html dir="/images/personal/interests/astronomy/" label="Astronomy" %}
@@ -108,116 +101,154 @@ author_profile: true
 </div>
 
 <style>
-/* ---------- Beyond Research: calm, editorial styling that matches the CV ---------- */
-.personal {
+/* ======================= Beyond Research: alternating stories ======================= */
+.br {
   --ink: #1c2228; --body: #3a4148; --muted: #6b737b; --line: #e3e6ea;
-  --panel: #f6f8fa; --navy: var(--accent, #1f4e79); --navy-soft: var(--accent-soft, #e8eef5);
+  --navy: var(--accent, #1f4e79);
   color: var(--body);
 }
+.br-story--navy  { --tone: #1f4e79; --tone-soft: #e3ebf4; }
+.br-story--amber { --tone: #b7791f; --tone-soft: #fbf0dc; }
 
-/* Intro */
-.personal-intro {
-  margin: .25rem 0 2.6rem; padding: 1.1rem 1.4rem;
-  border-left: 3px solid var(--navy); background: var(--panel); border-radius: 0 8px 8px 0;
+/* ---------- Intro ---------- */
+.br-intro { margin: .25rem 0 3.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.br-intro__kicker {
+  margin: 0 0 .5rem; font-size: .72em; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--navy);
 }
-.personal-intro__text {
-  font-family: var(--font-head, Georgia, serif); font-size: 1.12em; line-height: 1.6;
-  color: var(--ink); margin: 0 0 .8rem;
+.br-intro__text {
+  font-family: var(--font-head, Georgia, serif); font-size: 1.32em; line-height: 1.5;
+  color: var(--ink); margin: 0 0 1.2rem; max-width: 36em;
 }
-.personal-intro__nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; font-size: .86em; }
-.personal-intro__nav a { color: var(--navy); font-weight: 600; text-decoration: none; }
-.personal-intro__nav a::after { content: " \2192"; opacity: .6; }
-.personal-intro__nav a:hover, .personal-intro__nav a:focus { text-decoration: underline; }
+.br-intro__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .88em; }
+.br-intro__nav a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.br-intro__nav a span {
+  font-family: var(--font-head, Georgia, serif); color: var(--navy); margin-right: .3em;
+}
+.br-intro__nav a:hover, .br-intro__nav a:focus { color: var(--navy); text-decoration: underline; }
 
-/* Section headings, same rule style as the CV */
-.personal-section { margin: 0 0 2.8rem; scroll-margin-top: 4.5rem; }
-.personal-section__head { margin: 0 0 .9rem; padding-bottom: .35rem; border-bottom: 1.5px solid var(--navy); }
-.personal-eyebrow {
-  margin: 0; font-size: .7em; font-weight: 700; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--muted);
+/* ---------- Story rows (photo on one side, text on the other) ---------- */
+.br-story {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.4rem; align-items: center; margin: 0 0 4rem; scroll-margin-top: 4.5rem;
 }
-.personal h2 {
-  font-family: var(--font-head, Georgia, serif); font-variant: small-caps; letter-spacing: .03em;
-  font-size: 1.4em; color: var(--navy); margin: 0; padding: 0; border: 0;
-}
-.personal-lead { color: var(--muted); margin: 0 0 1rem; font-size: .95em; }
+.br-story--flip .br-story__media { order: 2; }
+.br-story--flip .br-story__text  { order: 1; }
 
-/* Photo grids (re-styles the shared gallery on this page only) */
-.personal .pub-gallery { display: grid; gap: .6rem; margin: 0; }
-.personal .pub-gallery__item {
-  width: auto; height: auto; border-radius: 6px; background: var(--panel);
-  box-shadow: 0 1px 3px rgba(20, 40, 60, .12); transition: box-shadow .2s, opacity .2s;
+/* Media: first photo large on an offset colour block, the rest as a strip of thumbnails */
+.br-story__media { position: relative; padding: 0 14px 14px 0; }
+.br-story__media::before {
+  content: ""; position: absolute; left: 14px; top: 14px; right: 0; bottom: 0;
+  background: var(--tone-soft); border-radius: 10px; z-index: 0;
 }
-.personal .pub-gallery__item:hover, .personal .pub-gallery__item:focus { box-shadow: 0 4px 14px rgba(20, 40, 60, .2); }
-.personal .pub-gallery__item:hover img, .personal .pub-gallery__item:focus img { transform: none; }
+.br-story--flip .br-story__media { padding: 0 0 14px 14px; }
+.br-story--flip .br-story__media::before { left: 0; right: 14px; }
+.br-story__media .pub-gallery {
+  position: relative; z-index: 1; display: grid; gap: .5rem; margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.br-story__media .pub-gallery__item {
+  width: auto; height: auto; aspect-ratio: 1 / 1; border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(20, 40, 60, .15); transition: box-shadow .2s;
+}
+.br-story__media .pub-gallery__item:first-child {
+  grid-column: 1 / -1; aspect-ratio: 16 / 10; border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(20, 40, 60, .22);
+}
+.br-story__media .pub-gallery__item:hover, .br-story__media .pub-gallery__item:focus { box-shadow: 0 8px 22px rgba(20, 40, 60, .28); }
+.br-story__media .pub-gallery__item:hover img, .br-story__media .pub-gallery__item:focus img { transform: scale(1.03); }
+#afto .br-story__media .pub-gallery__item:first-child { aspect-ratio: 2 / 1; }
 
-.personal-moments .pub-gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.personal-moments .pub-gallery__item { aspect-ratio: 16 / 9; }
+/* Moments: text above a full-width mosaic; first photo spans 2x2, the rest fill a 3-column grid */
+.br-story--wide { grid-template-columns: 1fr; gap: 1.2rem; }
+.br-story--wide .br-story__text > p:last-child { max-width: 40em; margin-bottom: 0; }
+.br-mosaic .pub-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.br-mosaic .pub-gallery__item { aspect-ratio: 4 / 3; }
+.br-mosaic .pub-gallery__item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 
-/* Afto: story beside photos, fun facts in a row beneath */
-.afto-card {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.4rem;
-  align-items: start; padding: 1.3rem; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+/* Text column */
+.br-story__num {
+  font-family: var(--font-head, Georgia, serif); font-size: 2.6em; line-height: 1;
+  font-weight: 700; color: var(--tone, var(--navy)); opacity: .25; margin: 0 0 .2rem;
 }
-.afto-card__text p { margin: 0; line-height: 1.65; }
-.afto-card__photos .pub-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.afto-card__photos .pub-gallery__item { aspect-ratio: 1 / 1; }
-.afto-card__photos .pub-gallery__item:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+.br-story__eyebrow {
+  margin: 0 0 .15rem; font-size: .7em; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--tone, var(--navy));
+}
+.br .br-story__title {
+  font-family: var(--font-head, Georgia, serif); font-size: 1.65em; line-height: 1.2;
+  color: var(--ink); margin: 0 0 .8rem; padding: 0; border: 0;
+}
+.br-story__title::after {
+  content: ""; display: block; width: 2.6rem; height: 3px; margin-top: .55rem;
+  background: var(--tone, var(--navy)); border-radius: 2px;
+}
+.br-story__text > p { line-height: 1.7; margin: 0 0 1rem; }
 
-.afto-card__facts { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--line); }
-.afto-card__facts-title {
-  margin: 0 0 .6rem; font-size: .7em; font-weight: 700; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--muted);
+/* Afto's fun facts */
+.br-facts__title {
+  font-size: .7em !important; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); margin: 1.2rem 0 .5rem !important;
 }
-.afto-facts {
-  list-style: none; margin: 0; padding: 0; counter-reset: fact;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem;
+.br-facts { list-style: none; counter-reset: fact; margin: 0; padding: 0; }
+.br-facts li {
+  counter-increment: fact; position: relative; margin: 0 0 .55rem; padding-left: 2.2rem;
+  font-size: .9em; line-height: 1.55;
 }
-.afto-fact {
-  counter-increment: fact; margin: 0; padding: .7rem .85rem;
-  background: var(--panel); border-radius: 6px; border-top: 2px solid var(--navy);
-  display: flex; flex-direction: column; gap: .15rem;
+.br-facts li::before {
+  content: counter(fact, decimal-leading-zero);
+  position: absolute; left: 0; top: .05em;
+  font-family: var(--font-head, Georgia, serif); font-weight: 700; color: var(--tone);
 }
-.afto-fact__label { font-size: .8rem; font-weight: 700; color: var(--ink); }
-.afto-fact__label::before {
-  content: counter(fact, decimal-leading-zero); margin-right: .45em;
-  color: var(--navy); font-variant-numeric: tabular-nums;
-}
-.afto-fact__text { font-size: .8rem; line-height: 1.5; color: var(--body); }
+.br-facts strong { color: var(--ink); }
 
-/* Interests */
-.interest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.interest {
-  padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 8px; background: #fff;
-  transition: border-color .2s, box-shadow .2s;
+/* ---------- Things I Love ---------- */
+.br-interests { margin: 0 0 2rem; scroll-margin-top: 4.5rem; }
+.br-interests__head { margin-bottom: 1.4rem; --tone: #2c7a7b; }
+.br-interest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.br-interest--rose   { --tone: #c2456b; --tone-soft: #fbe8ee; }
+.br-interest--green  { --tone: #3b8a4f; --tone-soft: #e5f3e8; }
+.br-interest--violet { --tone: #6b4fc0; --tone-soft: #eeeafb; }
+.br-interest--night  { --tone: #284b8c; --tone-soft: #e4ebf7; }
+.br-interest {
+  position: relative; overflow: hidden; padding: 1.2rem 1.05rem 1.1rem;
+  border-radius: 10px; background: linear-gradient(180deg, var(--tone-soft) 0, #fff 7.5rem);
+  border: 1px solid var(--line); transition: box-shadow .2s, transform .2s;
 }
-.interest:hover { border-color: #c9d3de; box-shadow: 0 3px 12px rgba(20, 40, 60, .07); }
-.interest__icon {
+.br-interest::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tone);
+}
+.br-interest:hover { box-shadow: 0 8px 22px rgba(20, 40, 60, .1); transform: translateY(-2px); }
+.br-interest__icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--navy-soft); margin-bottom: .55rem;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 40, 60, .1); margin-bottom: .7rem;
 }
-.interest__icon svg {
-  width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--navy);
+.br-interest__icon svg {
+  width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--tone);
   stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
-.interest h3 {
-  font-family: var(--font-head, Georgia, serif); margin: 0 0 .3rem; font-size: 1.05em; color: var(--ink);
+.br-interest h3 {
+  font-family: var(--font-head, Georgia, serif); font-size: 1.08em; color: var(--ink); margin: 0 0 .35rem;
 }
-.interest p { font-size: .9em; line-height: 1.55; color: var(--body); margin: 0; }
-.interest .pub-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .85rem; gap: .45rem; }
-.interest .pub-gallery__item { aspect-ratio: 1 / 1; border-radius: 4px; }
+.br-interest p { font-size: .84em; line-height: 1.55; margin: 0; }
+.br-interest .pub-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin: .8rem 0 0; }
+.br-interest .pub-gallery__item { width: auto; height: auto; aspect-ratio: 1 / 1; border-radius: 5px; }
 
-/* Small screens */
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .br-interest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .afto-card { grid-template-columns: 1fr; padding: 1rem; }
-  .afto-facts { grid-template-columns: 1fr; }
-  .interest-grid { grid-template-columns: 1fr; }
+  .br-story { grid-template-columns: 1fr; gap: 1.4rem; margin-bottom: 3rem; }
+  .br-story--flip .br-story__media { order: 0; }
+  .br-story--flip .br-story__text  { order: 1; }
+  .br-intro__text { font-size: 1.15em; }
 }
 @media (max-width: 480px) {
-  .personal-intro { padding: 1rem; }
-  .personal-moments .pub-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .br-interest-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .personal * { transition: none !important; }
+  .br * { transition: none !important; }
 }
 </style>
