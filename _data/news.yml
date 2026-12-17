@@ -2,6 +2,11 @@
 # kind: paper | award | work | degree | teaching   (sets the small label)
 # text: Markdown is allowed (links, *italics*).
 
+- date: "Dec 2026"
+  kind: paper
+  text: >-
+    1 paper conditionally accepted at IEEE VR 2027.
+
 - date: "Fall 2026"
   kind: teaching
   text: >-
