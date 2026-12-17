@@ -5,7 +5,8 @@ order: 6
 venue: "IEEE ISMAR Adjunct 2023 (Poster); M.S. thesis, Colorado State University, 2020"
 excerpt: "A virtual reality system for gender swapping to increase empathy against stereotype threats in computer science job interviews."
 # teaser: /images/projects/<file>.jpg      # thumbnail on the Projects page
-# video: <YouTube / Vimeo / Google Drive link, or /files/videos/<file>.mp4>
+video: /files/videos/Gender-Swapping-VR.mp4
+# video_poster: /files/videos/Gender-Swapping-VR-teaser.png   # optional still image shown before playing
 # images:
 #   - /images/projects/<file>.jpg
 ---
